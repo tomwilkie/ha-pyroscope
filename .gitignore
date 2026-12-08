@@ -10,6 +10,7 @@
 !LICENSE
 !hacs.json
 !pyproject.toml
+!renovate.json
 !requirements_test.txt
 
 # Never commit these, even inside allowed directories.

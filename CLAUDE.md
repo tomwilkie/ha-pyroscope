@@ -58,8 +58,10 @@ To try a change on a real instance, copy `custom_components/pyroscope/` into the
   together. Before you bump it, check that PyPI has `musllinux` wheels for the new version on
   the Python version current Home Assistant uses, because the Home Assistant container runs
   Alpine and cannot build the Rust extension.
-- `pytest-homeassistant-custom-component` pins a Home Assistant release. Dependabot opens weekly
-  pull requests for it, for `ruff` and for the GitHub Actions.
+- `pytest-homeassistant-custom-component` pins a Home Assistant release. Renovate
+  (`renovate.json`) opens pull requests for it, for `ruff`, for `pyroscope-io` in both files,
+  for the uv and Python versions in `ci.yml` and for the GitHub Actions, which are pinned to
+  commit SHAs. CI reads the `ruff` version from `requirements_test.txt`.
 
 # Releases
 
