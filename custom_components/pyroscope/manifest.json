@@ -7,7 +7,7 @@
   "integration_type": "service",
   "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/tomwilkie/ha-pyroscope/issues",
-  "requirements": ["pyroscope-io==1.4.0"],
+  "requirements": ["pyroscope-io==2.0.0"],
   "single_config_entry": true,
   "version": "0.1.0"
 }
