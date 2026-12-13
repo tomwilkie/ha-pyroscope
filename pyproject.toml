@@ -18,3 +18,17 @@ homeassistant = ["homeassistant"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
+addopts = "--cov --cov-report=term-missing --cov-report=xml"
+
+[tool.coverage.run]
+branch = true
+# All of the repo's own code. The repo has no scripts, and tests/ is left out because it is the
+# test code, not the code under test.
+source = ["custom_components"]
+
+[tool.coverage.report]
+# The ratchet: the measured figure (96.8%) rounded down. Raise it when coverage rises.
+fail_under = 96
+# Compare against the floor to two decimal places. With the default of 0, coverage rounds the
+# total before the check, so 95.5% would pass a floor of 96.
+precision = 2
