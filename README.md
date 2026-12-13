@@ -1,5 +1,7 @@
 # Pyroscope for Home Assistant
 
+[![CI](https://github.com/tomwilkie/ha-pyroscope/actions/workflows/ci.yml/badge.svg)](https://github.com/tomwilkie/ha-pyroscope/actions/workflows/ci.yml) [![Coverage](https://codecov.io/gh/tomwilkie/ha-pyroscope/graph/badge.svg)](https://codecov.io/gh/tomwilkie/ha-pyroscope)
+
 A Home Assistant custom integration that continuously profiles Home Assistant Core with the
 [Pyroscope Python SDK](https://grafana.com/docs/pyroscope/latest/configure-client/language-sdks/python/)
 and sends the profiles to a Pyroscope server or Grafana Cloud Profiles. Use it to see which
@@ -11,6 +13,8 @@ eBPF support, so it is an option on Home Assistant OS, whose kernel lacks the sy
 that eBPF profilers need.
 
 ## Install
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=tomwilkie&repository=ha-pyroscope&category=integration)
 
 1. In HACS, open the menu, choose **Custom repositories**, and add
    `https://github.com/tomwilkie/ha-pyroscope` with the type **Integration**.
