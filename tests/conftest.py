@@ -14,5 +14,5 @@ def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
 @pytest.fixture
 def mock_pyroscope() -> Generator[MagicMock]:
     """Stop tests from starting the real profiler."""
-    with patch("custom_components.pyroscope.pyroscope") as mock:
+    with patch("custom_components.pyroscope.pyroscope", autospec=True) as mock:
         yield mock

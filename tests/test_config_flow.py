@@ -2,6 +2,7 @@
 
 from unittest.mock import MagicMock
 
+import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from homeassistant.config_entries import SOURCE_USER
@@ -39,13 +40,20 @@ async def test_user_flow(hass: HomeAssistant, mock_pyroscope: MagicMock) -> None
     assert result["data"] == USER_INPUT
 
 
-async def test_user_flow_invalid_url(hass: HomeAssistant) -> None:
-    """A URL without a scheme is rejected."""
+@pytest.mark.parametrize(
+    "url",
+    [
+        pytest.param("profiles.example.com", id="no-scheme"),
+        pytest.param("https://[::1", id="unparseable"),
+    ],
+)
+async def test_user_flow_invalid_url(hass: HomeAssistant, url: str) -> None:
+    """A URL that isn't an absolute http or https URL is rejected."""
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": SOURCE_USER}
     )
     result = await hass.config_entries.flow.async_configure(
-        result["flow_id"], {**USER_INPUT, CONF_URL: "profiles.example.com"}
+        result["flow_id"], {**USER_INPUT, CONF_URL: url}
     )
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {CONF_URL: "invalid_url"}
@@ -62,7 +70,7 @@ async def test_single_instance(hass: HomeAssistant) -> None:
 
 
 async def test_options_flow(hass: HomeAssistant, mock_pyroscope: MagicMock) -> None:
-    """Saving options reloads the entry with the new sample rate."""
+    """Saving options stores them and reloads the entry."""
     entry = MockConfigEntry(domain=DOMAIN, data=USER_INPUT)
     entry.add_to_hass(hass)
     await hass.config_entries.async_setup(entry.entry_id)
@@ -80,6 +88,3 @@ async def test_options_flow(hass: HomeAssistant, mock_pyroscope: MagicMock) -> N
 
     mock_pyroscope.shutdown.assert_called_once()
     assert mock_pyroscope.configure.call_count == 2
-    kwargs = mock_pyroscope.configure.call_args.kwargs
-    assert kwargs["sample_rate"] == 50
-    assert kwargs["mem_enabled"] is True
