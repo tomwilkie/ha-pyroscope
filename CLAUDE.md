@@ -13,7 +13,7 @@ a Pyroscope server or Grafana Cloud Profiles. [README.md](README.md) is the user
 | `custom_components/pyroscope/strings.json` | UI strings. `translations/en.json` is an identical copy |
 | `custom_components/pyroscope/manifest.json` | Integration manifest, including the pinned `pyroscope-io` version and the release version |
 | `hacs.json` | HACS metadata, including the minimum Home Assistant version |
-| `tests/` | `pytest-homeassistant-custom-component` tests |
+| `tests/` | `pytest-homeassistant` tests |
 | `.github/workflows/` | `ci.yml` (ruff and pytest), `validate.yml` (hassfest and the HACS action), `pr-title.yml` (Conventional Commit titles), `release.yml` (release-please) |
 | `release-please-config.json`, `.release-please-manifest.json` | release-please settings, and the last released version |
 | `CHANGELOG.md` | Written by release-please. Don't edit it by hand |
@@ -60,7 +60,8 @@ To try a change on a real instance, copy `custom_components/pyroscope/` into the
   together. Before you bump it, check that PyPI has `musllinux` wheels for the new version on
   the Python version current Home Assistant uses, because the Home Assistant container runs
   Alpine and cannot build the Rust extension.
-- `pytest-homeassistant-custom-component` pins a Home Assistant release. Renovate
+- `pytest-homeassistant`, core's own test helpers, pins the matching Home Assistant release. Its
+  `bluetooth` extra pins the Bluetooth library that its fixtures patch, so keep the extra. Renovate
   (`renovate.json`) opens pull requests for it, for `ruff`, for `pyroscope-io` in both files,
   for the uv and Python versions in `ci.yml` and for the GitHub Actions, which are pinned to
   commit SHAs. CI reads the `ruff` version from `requirements_test.txt`.
