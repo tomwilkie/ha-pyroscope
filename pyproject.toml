@@ -18,6 +18,8 @@ homeassistant = ["homeassistant"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
+# The repo root goes on sys.path, so Home Assistant's loader finds custom_components/.
+pythonpath = ["."]
 addopts = "--cov --cov-report=term-missing --cov-report=xml"
 
 [tool.coverage.run]
