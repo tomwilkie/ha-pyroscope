@@ -5,6 +5,7 @@
 !.github/**
 !custom_components/**
 !tests/**
+!AGENTS.md
 !CLAUDE.md
 !README.md
 !LICENSE
